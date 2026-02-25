@@ -1,0 +1,9 @@
+Wed, 25 Feb 2026 21:55:33 audit.py[line:32] INFO {'dataset': 'ml-100k', 'target_model': 'BERT4Rec', 'shadow_model': 'BERT4Rec', 'train_seed': 1, 'split_cf': 'split', 'train_cf': 'train', 'audit_cf': 'audit'}
+Wed, 25 Feb 2026 21:55:33 audit.py[line:281] INFO Method: Yeom et al., AUROC: 0.5824779909935495, FPR@10%FNR: 0.7898089171974523.
+Wed, 25 Feb 2026 21:55:33 audit.py[line:281] INFO Method: Zhou et al., AUROC: 0.5802263783520629, FPR@10%FNR: 0.7834394904458599.
+Wed, 25 Feb 2026 21:55:33 audit.py[line:281] INFO Method: Sablayrolles et al., AUROC: 0.7238021826443264, FPR@10%FNR: 0.5477707006369427.
+Wed, 25 Feb 2026 21:55:33 audit.py[line:281] INFO Method: Watson et al., AUROC: 0.6871678364233843, FPR@10%FNR: 0.6624203821656051.
+Wed, 25 Feb 2026 21:55:33 audit.py[line:281] INFO Method: Carlini et al., AUROC: 0.6560509554140127, FPR@10%FNR: 0.802547770700637.
+Wed, 25 Feb 2026 21:55:33 audit.py[line:281] INFO Method: RecAudit, AUROC: 0.9236074485780356, FPR@10%FNR: 0.21019108280254778.
+Wed, 25 Feb 2026 21:55:33 audit.py[line:298] INFO End of the code.
+Wed, 25 Feb 2026 21:55:33 audit.py[line:299] INFO ####################################################################################################

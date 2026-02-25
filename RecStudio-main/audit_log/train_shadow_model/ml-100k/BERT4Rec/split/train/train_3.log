@@ -1,0 +1,414 @@
+Wed, 25 Feb 2026 21:34:05 shadow.py[line:154] INFO {'dataset': 'ml-100k', 'model': 'BERT4Rec', 'split_seed': 3, 'gpu': 1, 'split_cf': 'split', 'train_cf': 'train'}
+Wed, 25 Feb 2026 21:34:05 utils.py[line:224] INFO dataset is read from ../datasets/ml-100k.
+Wed, 25 Feb 2026 21:34:06 utils.py[line:41] INFO 
+Dataset Info: 
+
+==================================================
+item information: 
+field     item_id   
+type      token     
+##        1153      
+==================================================
+user information: 
+field     user_id   
+type      token     
+##        944       
+==================================================
+interaction information: 
+field     user_id   item_id   rating    timestamp 
+type      token     token     float     float     
+##        944       1153      -         -         
+==================================================
+Sparsity: 0.909832
+==================================================
+Wed, 25 Feb 2026 21:34:08 utils.py[line:297] INFO Global seed set to 2019
+Wed, 25 Feb 2026 21:34:08 utils.py[line:66] INFO 
+Model Config: 
+
+accelerator=gpu
+activation=gelu
+ann=None
+batch_size=1024
+cutoff=10
+dataset_neg_count=None
+dataset_sampler=None
+dropout=0.2
+early_stop_mode=max
+early_stop_patience=20
+embed_dim=64
+epochs=100
+eval_batch_size=128
+excluding_hist=False
+gpu=[1]
+head_num=2
+hidden_size=128
+item_bias=False
+layer_norm_eps=1e-12
+layer_num=2
+learner=adam
+learning_rate=0.001
+mask_ratio=0.2
+negative_count=1
+num_workers=0
+pooling_type=mask
+save_path=./saved/
+scheduler=None
+seed=2019
+split_ratio=2
+steal=False
+test_metrics=['recall', 'precision', 'map', 'ndcg', 'mrr', 'hit']
+test_repetitive=True
+topk=100
+train_repetitive=True
+val_metrics=['recall', 'ndcg']
+weight_decay=1e-05
+Wed, 25 Feb 2026 21:34:08 utils.py[line:297] INFO Global seed set to 2019
+Wed, 25 Feb 2026 21:34:08 utils.py[line:66] INFO 
+Model Config: 
+
+accelerator=gpu
+activation=gelu
+ann=None
+batch_size=1024
+cutoff=10
+dataset_neg_count=None
+dataset_sampler=None
+dropout=0.2
+early_stop_mode=max
+early_stop_patience=20
+embed_dim=64
+epochs=100
+eval_batch_size=128
+excluding_hist=False
+gpu=[1]
+head_num=2
+hidden_size=128
+item_bias=False
+layer_norm_eps=1e-12
+layer_num=2
+learner=adam
+learning_rate=0.001
+mask_ratio=0.2
+negative_count=1
+num_workers=0
+pooling_type=mask
+save_path=./saved/
+scheduler=None
+seed=2019
+split_ratio=2
+steal=False
+test_metrics=['recall', 'precision', 'map', 'ndcg', 'mrr', 'hit']
+test_repetitive=True
+topk=100
+train_repetitive=True
+val_metrics=['recall', 'ndcg']
+weight_decay=1e-05
+Wed, 25 Feb 2026 21:34:08 recommender.py[line:132] INFO save_dir:/data1/home/zhihao/code/camera_ready/RecAudit/RecStudio-main
+Wed, 25 Feb 2026 21:34:08 recommender.py[line:135] INFO BERT4Rec(
+  (loss_fn): SoftmaxLoss()
+  (score_func): InnerProductScorer()
+  (item_encoder): Embedding(1154, 64, padding_idx=0)
+  (query_encoder): BERT4RecQueryEncoder(
+    (item_encoder): Embedding(1154, 64, padding_idx=0)
+    (position_emb): Embedding(20, 64)
+    (transformer_layer): TransformerEncoder(
+      (layers): ModuleList(
+        (0): TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+          )
+          (linear1): Linear(in_features=64, out_features=128, bias=True)
+          (dropout): Dropout(p=0.2, inplace=False)
+          (linear2): Linear(in_features=128, out_features=64, bias=True)
+          (norm1): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+          (norm2): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+          (dropout1): Dropout(p=0.2, inplace=False)
+          (dropout2): Dropout(p=0.2, inplace=False)
+        )
+        (1): TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+          )
+          (linear1): Linear(in_features=64, out_features=128, bias=True)
+          (dropout): Dropout(p=0.2, inplace=False)
+          (linear2): Linear(in_features=128, out_features=64, bias=True)
+          (norm1): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+          (norm2): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+          (dropout1): Dropout(p=0.2, inplace=False)
+          (dropout2): Dropout(p=0.2, inplace=False)
+        )
+      )
+    )
+    (dropout): Dropout(p=0.2, inplace=False)
+    (training_pooling_layer): SeqPoolingLayer(pooling_type=mask, keepdim=False)
+    (eval_pooling_layer): SeqPoolingLayer(pooling_type=last, keepdim=False)
+  )
+)
+Wed, 25 Feb 2026 21:34:24 recommender.py[line:258] INFO Training: Epoch=  0 [recall@10=0.0414 ndcg@10=0.0179 train_loss=6.7845]
+Wed, 25 Feb 2026 21:34:24 recommender.py[line:545] INFO Train time: 3.40244s. Valid time: 3.43643s
+Wed, 25 Feb 2026 21:34:24 recommender.py[line:574] INFO recall@10 improved. Best value: 0.0414
+Wed, 25 Feb 2026 21:34:25 recommender.py[line:258] INFO Training: Epoch=  1 [recall@10=0.0446 ndcg@10=0.0219 train_loss=6.5962]
+Wed, 25 Feb 2026 21:34:25 recommender.py[line:545] INFO Train time: 1.40429s. Valid time: 1.44571s
+Wed, 25 Feb 2026 21:34:25 recommender.py[line:574] INFO recall@10 improved. Best value: 0.0446
+Wed, 25 Feb 2026 21:34:27 recommender.py[line:258] INFO Training: Epoch=  2 [recall@10=0.1242 ndcg@10=0.0634 train_loss=6.3926]
+Wed, 25 Feb 2026 21:34:27 recommender.py[line:545] INFO Train time: 1.34469s. Valid time: 1.37933s
+Wed, 25 Feb 2026 21:34:27 recommender.py[line:574] INFO recall@10 improved. Best value: 0.1242
+Wed, 25 Feb 2026 21:34:28 recommender.py[line:258] INFO Training: Epoch=  3 [recall@10=0.1433 ndcg@10=0.0729 train_loss=6.0697]
+Wed, 25 Feb 2026 21:34:28 recommender.py[line:545] INFO Train time: 1.37200s. Valid time: 1.41435s
+Wed, 25 Feb 2026 21:34:28 recommender.py[line:574] INFO recall@10 improved. Best value: 0.1433
+Wed, 25 Feb 2026 21:34:30 recommender.py[line:258] INFO Training: Epoch=  4 [recall@10=0.1210 ndcg@10=0.0688 train_loss=5.9122]
+Wed, 25 Feb 2026 21:34:30 recommender.py[line:545] INFO Train time: 1.35930s. Valid time: 1.39336s
+Wed, 25 Feb 2026 21:34:31 recommender.py[line:258] INFO Training: Epoch=  5 [recall@10=0.1242 ndcg@10=0.0659 train_loss=5.8446]
+Wed, 25 Feb 2026 21:34:31 recommender.py[line:545] INFO Train time: 1.32988s. Valid time: 1.35650s
+Wed, 25 Feb 2026 21:34:32 recommender.py[line:258] INFO Training: Epoch=  6 [recall@10=0.1210 ndcg@10=0.0633 train_loss=5.7914]
+Wed, 25 Feb 2026 21:34:32 recommender.py[line:545] INFO Train time: 1.41995s. Valid time: 1.46050s
+Wed, 25 Feb 2026 21:34:34 recommender.py[line:258] INFO Training: Epoch=  7 [recall@10=0.1306 ndcg@10=0.0694 train_loss=5.7438]
+Wed, 25 Feb 2026 21:34:34 recommender.py[line:545] INFO Train time: 1.41756s. Valid time: 1.45566s
+Wed, 25 Feb 2026 21:34:35 recommender.py[line:258] INFO Training: Epoch=  8 [recall@10=0.1369 ndcg@10=0.0698 train_loss=5.7099]
+Wed, 25 Feb 2026 21:34:35 recommender.py[line:545] INFO Train time: 1.58597s. Valid time: 1.62447s
+Wed, 25 Feb 2026 21:34:37 recommender.py[line:258] INFO Training: Epoch=  9 [recall@10=0.1433 ndcg@10=0.0671 train_loss=5.6814]
+Wed, 25 Feb 2026 21:34:37 recommender.py[line:545] INFO Train time: 1.38942s. Valid time: 1.42146s
+Wed, 25 Feb 2026 21:34:38 recommender.py[line:258] INFO Training: Epoch= 10 [recall@10=0.1497 ndcg@10=0.0750 train_loss=5.6601]
+Wed, 25 Feb 2026 21:34:38 recommender.py[line:545] INFO Train time: 1.31546s. Valid time: 1.35594s
+Wed, 25 Feb 2026 21:34:38 recommender.py[line:574] INFO recall@10 improved. Best value: 0.1497
+Wed, 25 Feb 2026 21:34:40 recommender.py[line:258] INFO Training: Epoch= 11 [recall@10=0.1369 ndcg@10=0.0716 train_loss=5.6325]
+Wed, 25 Feb 2026 21:34:40 recommender.py[line:545] INFO Train time: 1.87228s. Valid time: 1.91803s
+Wed, 25 Feb 2026 21:34:42 recommender.py[line:258] INFO Training: Epoch= 12 [recall@10=0.1433 ndcg@10=0.0735 train_loss=5.6080]
+Wed, 25 Feb 2026 21:34:42 recommender.py[line:545] INFO Train time: 1.46931s. Valid time: 1.50601s
+Wed, 25 Feb 2026 21:34:43 recommender.py[line:258] INFO Training: Epoch= 13 [recall@10=0.1306 ndcg@10=0.0740 train_loss=5.5951]
+Wed, 25 Feb 2026 21:34:43 recommender.py[line:545] INFO Train time: 1.37018s. Valid time: 1.41422s
+Wed, 25 Feb 2026 21:34:45 recommender.py[line:258] INFO Training: Epoch= 14 [recall@10=0.1433 ndcg@10=0.0775 train_loss=5.5802]
+Wed, 25 Feb 2026 21:34:45 recommender.py[line:545] INFO Train time: 1.51458s. Valid time: 1.54715s
+Wed, 25 Feb 2026 21:34:46 recommender.py[line:258] INFO Training: Epoch= 15 [recall@10=0.1624 ndcg@10=0.0808 train_loss=5.5667]
+Wed, 25 Feb 2026 21:34:46 recommender.py[line:545] INFO Train time: 1.39254s. Valid time: 1.42877s
+Wed, 25 Feb 2026 21:34:46 recommender.py[line:574] INFO recall@10 improved. Best value: 0.1624
+Wed, 25 Feb 2026 21:34:48 recommender.py[line:258] INFO Training: Epoch= 16 [recall@10=0.1561 ndcg@10=0.0790 train_loss=5.5540]
+Wed, 25 Feb 2026 21:34:48 recommender.py[line:545] INFO Train time: 1.42682s. Valid time: 1.45565s
+Wed, 25 Feb 2026 21:34:49 recommender.py[line:258] INFO Training: Epoch= 17 [recall@10=0.1592 ndcg@10=0.0823 train_loss=5.5462]
+Wed, 25 Feb 2026 21:34:49 recommender.py[line:545] INFO Train time: 1.39993s. Valid time: 1.43945s
+Wed, 25 Feb 2026 21:34:50 recommender.py[line:258] INFO Training: Epoch= 18 [recall@10=0.1529 ndcg@10=0.0762 train_loss=5.5256]
+Wed, 25 Feb 2026 21:34:50 recommender.py[line:545] INFO Train time: 1.39594s. Valid time: 1.43113s
+Wed, 25 Feb 2026 21:34:52 recommender.py[line:258] INFO Training: Epoch= 19 [recall@10=0.1561 ndcg@10=0.0780 train_loss=5.5102]
+Wed, 25 Feb 2026 21:34:52 recommender.py[line:545] INFO Train time: 1.40801s. Valid time: 1.44339s
+Wed, 25 Feb 2026 21:34:53 recommender.py[line:258] INFO Training: Epoch= 20 [recall@10=0.1624 ndcg@10=0.0872 train_loss=5.5100]
+Wed, 25 Feb 2026 21:34:53 recommender.py[line:545] INFO Train time: 1.50478s. Valid time: 1.53547s
+Wed, 25 Feb 2026 21:34:55 recommender.py[line:258] INFO Training: Epoch= 21 [recall@10=0.1592 ndcg@10=0.0838 train_loss=5.5054]
+Wed, 25 Feb 2026 21:34:55 recommender.py[line:545] INFO Train time: 1.35524s. Valid time: 1.39279s
+Wed, 25 Feb 2026 21:34:57 recommender.py[line:258] INFO Training: Epoch= 22 [recall@10=0.1592 ndcg@10=0.0797 train_loss=5.4990]
+Wed, 25 Feb 2026 21:34:57 recommender.py[line:545] INFO Train time: 1.87853s. Valid time: 1.91225s
+Wed, 25 Feb 2026 21:34:58 recommender.py[line:258] INFO Training: Epoch= 23 [recall@10=0.1592 ndcg@10=0.0843 train_loss=5.4833]
+Wed, 25 Feb 2026 21:34:58 recommender.py[line:545] INFO Train time: 1.41677s. Valid time: 1.44527s
+Wed, 25 Feb 2026 21:35:00 recommender.py[line:258] INFO Training: Epoch= 24 [recall@10=0.1720 ndcg@10=0.0829 train_loss=5.4832]
+Wed, 25 Feb 2026 21:35:00 recommender.py[line:545] INFO Train time: 1.59938s. Valid time: 1.63391s
+Wed, 25 Feb 2026 21:35:00 recommender.py[line:574] INFO recall@10 improved. Best value: 0.1720
+Wed, 25 Feb 2026 21:35:01 recommender.py[line:258] INFO Training: Epoch= 25 [recall@10=0.1656 ndcg@10=0.0883 train_loss=5.4738]
+Wed, 25 Feb 2026 21:35:01 recommender.py[line:545] INFO Train time: 1.48971s. Valid time: 1.52467s
+Wed, 25 Feb 2026 21:35:03 recommender.py[line:258] INFO Training: Epoch= 26 [recall@10=0.1720 ndcg@10=0.0842 train_loss=5.4582]
+Wed, 25 Feb 2026 21:35:03 recommender.py[line:545] INFO Train time: 1.34778s. Valid time: 1.37284s
+Wed, 25 Feb 2026 21:35:04 recommender.py[line:258] INFO Training: Epoch= 27 [recall@10=0.1783 ndcg@10=0.0851 train_loss=5.4471]
+Wed, 25 Feb 2026 21:35:04 recommender.py[line:545] INFO Train time: 1.44937s. Valid time: 1.48895s
+Wed, 25 Feb 2026 21:35:04 recommender.py[line:574] INFO recall@10 improved. Best value: 0.1783
+Wed, 25 Feb 2026 21:35:06 recommender.py[line:258] INFO Training: Epoch= 28 [recall@10=0.1624 ndcg@10=0.0816 train_loss=5.4272]
+Wed, 25 Feb 2026 21:35:06 recommender.py[line:545] INFO Train time: 1.43875s. Valid time: 1.47519s
+Wed, 25 Feb 2026 21:35:07 recommender.py[line:258] INFO Training: Epoch= 29 [recall@10=0.1624 ndcg@10=0.0824 train_loss=5.4252]
+Wed, 25 Feb 2026 21:35:07 recommender.py[line:545] INFO Train time: 1.42280s. Valid time: 1.45148s
+Wed, 25 Feb 2026 21:35:09 recommender.py[line:258] INFO Training: Epoch= 30 [recall@10=0.1624 ndcg@10=0.0794 train_loss=5.4163]
+Wed, 25 Feb 2026 21:35:09 recommender.py[line:545] INFO Train time: 1.43871s. Valid time: 1.47804s
+Wed, 25 Feb 2026 21:35:10 recommender.py[line:258] INFO Training: Epoch= 31 [recall@10=0.1465 ndcg@10=0.0708 train_loss=5.4137]
+Wed, 25 Feb 2026 21:35:10 recommender.py[line:545] INFO Train time: 1.33793s. Valid time: 1.36995s
+Wed, 25 Feb 2026 21:35:11 recommender.py[line:258] INFO Training: Epoch= 32 [recall@10=0.1720 ndcg@10=0.0777 train_loss=5.4043]
+Wed, 25 Feb 2026 21:35:11 recommender.py[line:545] INFO Train time: 1.39862s. Valid time: 1.43470s
+Wed, 25 Feb 2026 21:35:13 recommender.py[line:258] INFO Training: Epoch= 33 [recall@10=0.1433 ndcg@10=0.0726 train_loss=5.3809]
+Wed, 25 Feb 2026 21:35:13 recommender.py[line:545] INFO Train time: 1.34965s. Valid time: 1.37562s
+Wed, 25 Feb 2026 21:35:14 recommender.py[line:258] INFO Training: Epoch= 34 [recall@10=0.1656 ndcg@10=0.0801 train_loss=5.3782]
+Wed, 25 Feb 2026 21:35:14 recommender.py[line:545] INFO Train time: 1.47110s. Valid time: 1.50737s
+Wed, 25 Feb 2026 21:35:16 recommender.py[line:258] INFO Training: Epoch= 35 [recall@10=0.1592 ndcg@10=0.0772 train_loss=5.3652]
+Wed, 25 Feb 2026 21:35:16 recommender.py[line:545] INFO Train time: 1.70240s. Valid time: 1.74027s
+Wed, 25 Feb 2026 21:35:17 recommender.py[line:258] INFO Training: Epoch= 36 [recall@10=0.1561 ndcg@10=0.0731 train_loss=5.3613]
+Wed, 25 Feb 2026 21:35:17 recommender.py[line:545] INFO Train time: 1.43715s. Valid time: 1.47159s
+Wed, 25 Feb 2026 21:35:19 recommender.py[line:258] INFO Training: Epoch= 37 [recall@10=0.1592 ndcg@10=0.0764 train_loss=5.3568]
+Wed, 25 Feb 2026 21:35:19 recommender.py[line:545] INFO Train time: 1.44104s. Valid time: 1.46850s
+Wed, 25 Feb 2026 21:35:20 recommender.py[line:258] INFO Training: Epoch= 38 [recall@10=0.1497 ndcg@10=0.0751 train_loss=5.3557]
+Wed, 25 Feb 2026 21:35:20 recommender.py[line:545] INFO Train time: 1.40729s. Valid time: 1.44943s
+Wed, 25 Feb 2026 21:35:22 recommender.py[line:258] INFO Training: Epoch= 39 [recall@10=0.1465 ndcg@10=0.0769 train_loss=5.3330]
+Wed, 25 Feb 2026 21:35:22 recommender.py[line:545] INFO Train time: 1.42739s. Valid time: 1.46562s
+Wed, 25 Feb 2026 21:35:23 recommender.py[line:258] INFO Training: Epoch= 40 [recall@10=0.1497 ndcg@10=0.0817 train_loss=5.3357]
+Wed, 25 Feb 2026 21:35:23 recommender.py[line:545] INFO Train time: 1.58001s. Valid time: 1.61933s
+Wed, 25 Feb 2026 21:35:25 recommender.py[line:258] INFO Training: Epoch= 41 [recall@10=0.1401 ndcg@10=0.0718 train_loss=5.3278]
+Wed, 25 Feb 2026 21:35:25 recommender.py[line:545] INFO Train time: 1.37610s. Valid time: 1.41250s
+Wed, 25 Feb 2026 21:35:26 recommender.py[line:258] INFO Training: Epoch= 42 [recall@10=0.1465 ndcg@10=0.0729 train_loss=5.3124]
+Wed, 25 Feb 2026 21:35:26 recommender.py[line:545] INFO Train time: 1.43330s. Valid time: 1.46687s
+Wed, 25 Feb 2026 21:35:28 recommender.py[line:258] INFO Training: Epoch= 43 [recall@10=0.1656 ndcg@10=0.0807 train_loss=5.3135]
+Wed, 25 Feb 2026 21:35:28 recommender.py[line:545] INFO Train time: 1.45799s. Valid time: 1.49254s
+Wed, 25 Feb 2026 21:35:29 recommender.py[line:258] INFO Training: Epoch= 44 [recall@10=0.1338 ndcg@10=0.0738 train_loss=5.3076]
+Wed, 25 Feb 2026 21:35:29 recommender.py[line:545] INFO Train time: 1.39103s. Valid time: 1.43120s
+Wed, 25 Feb 2026 21:35:31 recommender.py[line:258] INFO Training: Epoch= 45 [recall@10=0.1592 ndcg@10=0.0754 train_loss=5.2973]
+Wed, 25 Feb 2026 21:35:31 recommender.py[line:545] INFO Train time: 1.57603s. Valid time: 1.60543s
+Wed, 25 Feb 2026 21:35:32 recommender.py[line:258] INFO Training: Epoch= 46 [recall@10=0.1624 ndcg@10=0.0844 train_loss=5.2926]
+Wed, 25 Feb 2026 21:35:32 recommender.py[line:545] INFO Train time: 1.50307s. Valid time: 1.53483s
+Wed, 25 Feb 2026 21:35:34 recommender.py[line:258] INFO Training: Epoch= 47 [recall@10=0.1529 ndcg@10=0.0766 train_loss=5.2842]
+Wed, 25 Feb 2026 21:35:34 recommender.py[line:545] INFO Train time: 1.42719s. Valid time: 1.45920s
+Wed, 25 Feb 2026 21:35:34 recommender.py[line:585] INFO Early stopped. recall@10 didn't improve for 20 epochs.
+Wed, 25 Feb 2026 21:35:34 recommender.py[line:588] INFO The best score of recall@10 is 0.1783 at 27
+Wed, 25 Feb 2026 21:35:34 recommender.py[line:756] INFO Best model checkpoiny saved in ./metadata/model_checkpoint/shadow_model/ml-100k/BERT4Rec/split/train/member_model_3.
+Wed, 25 Feb 2026 21:35:34 shadow.py[line:57] INFO Shadow model recommendation performance:
+Wed, 25 Feb 2026 21:35:34 recommender.py[line:200] INFO Testing:  [recall@10=0.1465 precision@10=0.0146 map@10=0.0542 ndcg@10=0.0756 mrr@10=0.0542 hit@10=0.1465]
+Wed, 25 Feb 2026 21:35:34 recommender.py[line:132] INFO save_dir:/data1/home/zhihao/code/camera_ready/RecAudit/RecStudio-main
+Wed, 25 Feb 2026 21:35:34 recommender.py[line:135] INFO BERT4Rec(
+  (loss_fn): SoftmaxLoss()
+  (score_func): InnerProductScorer()
+  (item_encoder): Embedding(1154, 64, padding_idx=0)
+  (query_encoder): BERT4RecQueryEncoder(
+    (item_encoder): Embedding(1154, 64, padding_idx=0)
+    (position_emb): Embedding(20, 64)
+    (transformer_layer): TransformerEncoder(
+      (layers): ModuleList(
+        (0): TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+          )
+          (linear1): Linear(in_features=64, out_features=128, bias=True)
+          (dropout): Dropout(p=0.2, inplace=False)
+          (linear2): Linear(in_features=128, out_features=64, bias=True)
+          (norm1): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+          (norm2): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+          (dropout1): Dropout(p=0.2, inplace=False)
+          (dropout2): Dropout(p=0.2, inplace=False)
+        )
+        (1): TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+          )
+          (linear1): Linear(in_features=64, out_features=128, bias=True)
+          (dropout): Dropout(p=0.2, inplace=False)
+          (linear2): Linear(in_features=128, out_features=64, bias=True)
+          (norm1): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+          (norm2): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+          (dropout1): Dropout(p=0.2, inplace=False)
+          (dropout2): Dropout(p=0.2, inplace=False)
+        )
+      )
+    )
+    (dropout): Dropout(p=0.2, inplace=False)
+    (training_pooling_layer): SeqPoolingLayer(pooling_type=mask, keepdim=False)
+    (eval_pooling_layer): SeqPoolingLayer(pooling_type=last, keepdim=False)
+  )
+)
+Wed, 25 Feb 2026 21:35:35 recommender.py[line:258] INFO Training: Epoch=  0 [recall@10=0.0635 ndcg@10=0.0328 train_loss=6.8124]
+Wed, 25 Feb 2026 21:35:35 recommender.py[line:545] INFO Train time: 1.37822s. Valid time: 1.41722s
+Wed, 25 Feb 2026 21:35:35 recommender.py[line:574] INFO recall@10 improved. Best value: 0.0635
+Wed, 25 Feb 2026 21:35:37 recommender.py[line:258] INFO Training: Epoch=  1 [recall@10=0.0857 ndcg@10=0.0430 train_loss=6.5041]
+Wed, 25 Feb 2026 21:35:37 recommender.py[line:545] INFO Train time: 1.39094s. Valid time: 1.42786s
+Wed, 25 Feb 2026 21:35:37 recommender.py[line:574] INFO recall@10 improved. Best value: 0.0857
+Wed, 25 Feb 2026 21:35:38 recommender.py[line:258] INFO Training: Epoch=  2 [recall@10=0.1111 ndcg@10=0.0522 train_loss=6.1625]
+Wed, 25 Feb 2026 21:35:38 recommender.py[line:545] INFO Train time: 1.40862s. Valid time: 1.44714s
+Wed, 25 Feb 2026 21:35:38 recommender.py[line:574] INFO recall@10 improved. Best value: 0.1111
+Wed, 25 Feb 2026 21:35:40 recommender.py[line:258] INFO Training: Epoch=  3 [recall@10=0.1143 ndcg@10=0.0583 train_loss=5.9663]
+Wed, 25 Feb 2026 21:35:40 recommender.py[line:545] INFO Train time: 1.37299s. Valid time: 1.40839s
+Wed, 25 Feb 2026 21:35:40 recommender.py[line:574] INFO recall@10 improved. Best value: 0.1143
+Wed, 25 Feb 2026 21:35:41 recommender.py[line:258] INFO Training: Epoch=  4 [recall@10=0.1333 ndcg@10=0.0627 train_loss=5.8561]
+Wed, 25 Feb 2026 21:35:41 recommender.py[line:545] INFO Train time: 1.31098s. Valid time: 1.34902s
+Wed, 25 Feb 2026 21:35:41 recommender.py[line:574] INFO recall@10 improved. Best value: 0.1333
+Wed, 25 Feb 2026 21:35:42 recommender.py[line:258] INFO Training: Epoch=  5 [recall@10=0.1206 ndcg@10=0.0619 train_loss=5.7827]
+Wed, 25 Feb 2026 21:35:42 recommender.py[line:545] INFO Train time: 1.34217s. Valid time: 1.36831s
+Wed, 25 Feb 2026 21:35:44 recommender.py[line:258] INFO Training: Epoch=  6 [recall@10=0.1365 ndcg@10=0.0637 train_loss=5.7245]
+Wed, 25 Feb 2026 21:35:44 recommender.py[line:545] INFO Train time: 1.28130s. Valid time: 1.31680s
+Wed, 25 Feb 2026 21:35:44 recommender.py[line:574] INFO recall@10 improved. Best value: 0.1365
+Wed, 25 Feb 2026 21:35:45 recommender.py[line:258] INFO Training: Epoch=  7 [recall@10=0.1238 ndcg@10=0.0647 train_loss=5.6801]
+Wed, 25 Feb 2026 21:35:45 recommender.py[line:545] INFO Train time: 1.32258s. Valid time: 1.36332s
+Wed, 25 Feb 2026 21:35:47 recommender.py[line:258] INFO Training: Epoch=  8 [recall@10=0.1714 ndcg@10=0.0893 train_loss=5.6484]
+Wed, 25 Feb 2026 21:35:47 recommender.py[line:545] INFO Train time: 1.40139s. Valid time: 1.44176s
+Wed, 25 Feb 2026 21:35:47 recommender.py[line:574] INFO recall@10 improved. Best value: 0.1714
+Wed, 25 Feb 2026 21:35:48 recommender.py[line:258] INFO Training: Epoch=  9 [recall@10=0.1587 ndcg@10=0.0823 train_loss=5.6105]
+Wed, 25 Feb 2026 21:35:48 recommender.py[line:545] INFO Train time: 1.42239s. Valid time: 1.45129s
+Wed, 25 Feb 2026 21:35:49 recommender.py[line:258] INFO Training: Epoch= 10 [recall@10=0.1873 ndcg@10=0.0978 train_loss=5.5782]
+Wed, 25 Feb 2026 21:35:49 recommender.py[line:545] INFO Train time: 1.41843s. Valid time: 1.45217s
+Wed, 25 Feb 2026 21:35:49 recommender.py[line:574] INFO recall@10 improved. Best value: 0.1873
+Wed, 25 Feb 2026 21:35:51 recommender.py[line:258] INFO Training: Epoch= 11 [recall@10=0.1810 ndcg@10=0.0974 train_loss=5.5591]
+Wed, 25 Feb 2026 21:35:51 recommender.py[line:545] INFO Train time: 1.56776s. Valid time: 1.61144s
+Wed, 25 Feb 2026 21:35:53 recommender.py[line:258] INFO Training: Epoch= 12 [recall@10=0.1587 ndcg@10=0.0891 train_loss=5.5314]
+Wed, 25 Feb 2026 21:35:53 recommender.py[line:545] INFO Train time: 1.80195s. Valid time: 1.84368s
+Wed, 25 Feb 2026 21:35:55 recommender.py[line:258] INFO Training: Epoch= 13 [recall@10=0.1683 ndcg@10=0.0947 train_loss=5.5097]
+Wed, 25 Feb 2026 21:35:55 recommender.py[line:545] INFO Train time: 1.73911s. Valid time: 1.77975s
+Wed, 25 Feb 2026 21:35:56 recommender.py[line:258] INFO Training: Epoch= 14 [recall@10=0.1873 ndcg@10=0.1042 train_loss=5.4975]
+Wed, 25 Feb 2026 21:35:56 recommender.py[line:545] INFO Train time: 1.52600s. Valid time: 1.56476s
+Wed, 25 Feb 2026 21:35:58 recommender.py[line:258] INFO Training: Epoch= 15 [recall@10=0.1810 ndcg@10=0.1002 train_loss=5.4848]
+Wed, 25 Feb 2026 21:35:58 recommender.py[line:545] INFO Train time: 1.62053s. Valid time: 1.64622s
+Wed, 25 Feb 2026 21:36:00 recommender.py[line:258] INFO Training: Epoch= 16 [recall@10=0.1587 ndcg@10=0.0908 train_loss=5.4700]
+Wed, 25 Feb 2026 21:36:00 recommender.py[line:545] INFO Train time: 1.67286s. Valid time: 1.70964s
+Wed, 25 Feb 2026 21:36:01 recommender.py[line:258] INFO Training: Epoch= 17 [recall@10=0.1746 ndcg@10=0.0911 train_loss=5.4558]
+Wed, 25 Feb 2026 21:36:01 recommender.py[line:545] INFO Train time: 1.34683s. Valid time: 1.37908s
+Wed, 25 Feb 2026 21:36:02 recommender.py[line:258] INFO Training: Epoch= 18 [recall@10=0.1683 ndcg@10=0.0967 train_loss=5.4451]
+Wed, 25 Feb 2026 21:36:02 recommender.py[line:545] INFO Train time: 1.20983s. Valid time: 1.24119s
+Wed, 25 Feb 2026 21:36:04 recommender.py[line:258] INFO Training: Epoch= 19 [recall@10=0.1683 ndcg@10=0.0852 train_loss=5.4395]
+Wed, 25 Feb 2026 21:36:04 recommender.py[line:545] INFO Train time: 1.32340s. Valid time: 1.35824s
+Wed, 25 Feb 2026 21:36:05 recommender.py[line:258] INFO Training: Epoch= 20 [recall@10=0.1556 ndcg@10=0.0869 train_loss=5.4257]
+Wed, 25 Feb 2026 21:36:05 recommender.py[line:545] INFO Train time: 1.24647s. Valid time: 1.27628s
+Wed, 25 Feb 2026 21:36:06 recommender.py[line:258] INFO Training: Epoch= 21 [recall@10=0.1746 ndcg@10=0.0919 train_loss=5.4120]
+Wed, 25 Feb 2026 21:36:06 recommender.py[line:545] INFO Train time: 1.29031s. Valid time: 1.31967s
+Wed, 25 Feb 2026 21:36:08 recommender.py[line:258] INFO Training: Epoch= 22 [recall@10=0.1746 ndcg@10=0.0978 train_loss=5.3991]
+Wed, 25 Feb 2026 21:36:08 recommender.py[line:545] INFO Train time: 1.25826s. Valid time: 1.28533s
+Wed, 25 Feb 2026 21:36:09 recommender.py[line:258] INFO Training: Epoch= 23 [recall@10=0.1937 ndcg@10=0.0980 train_loss=5.3942]
+Wed, 25 Feb 2026 21:36:09 recommender.py[line:545] INFO Train time: 1.13088s. Valid time: 1.16082s
+Wed, 25 Feb 2026 21:36:09 recommender.py[line:574] INFO recall@10 improved. Best value: 0.1937
+Wed, 25 Feb 2026 21:36:10 recommender.py[line:258] INFO Training: Epoch= 24 [recall@10=0.1873 ndcg@10=0.0952 train_loss=5.3821]
+Wed, 25 Feb 2026 21:36:10 recommender.py[line:545] INFO Train time: 1.21342s. Valid time: 1.24052s
+Wed, 25 Feb 2026 21:36:11 recommender.py[line:258] INFO Training: Epoch= 25 [recall@10=0.1873 ndcg@10=0.0988 train_loss=5.3759]
+Wed, 25 Feb 2026 21:36:11 recommender.py[line:545] INFO Train time: 1.13859s. Valid time: 1.16496s
+Wed, 25 Feb 2026 21:36:12 recommender.py[line:258] INFO Training: Epoch= 26 [recall@10=0.1651 ndcg@10=0.0944 train_loss=5.3602]
+Wed, 25 Feb 2026 21:36:12 recommender.py[line:545] INFO Train time: 1.18467s. Valid time: 1.21762s
+Wed, 25 Feb 2026 21:36:14 recommender.py[line:258] INFO Training: Epoch= 27 [recall@10=0.1778 ndcg@10=0.1013 train_loss=5.3489]
+Wed, 25 Feb 2026 21:36:14 recommender.py[line:545] INFO Train time: 1.22263s. Valid time: 1.24946s
+Wed, 25 Feb 2026 21:36:15 recommender.py[line:258] INFO Training: Epoch= 28 [recall@10=0.1905 ndcg@10=0.1084 train_loss=5.3474]
+Wed, 25 Feb 2026 21:36:15 recommender.py[line:545] INFO Train time: 1.17275s. Valid time: 1.20138s
+Wed, 25 Feb 2026 21:36:16 recommender.py[line:258] INFO Training: Epoch= 29 [recall@10=0.1841 ndcg@10=0.1013 train_loss=5.3297]
+Wed, 25 Feb 2026 21:36:16 recommender.py[line:545] INFO Train time: 1.25484s. Valid time: 1.27881s
+Wed, 25 Feb 2026 21:36:17 recommender.py[line:258] INFO Training: Epoch= 30 [recall@10=0.1968 ndcg@10=0.0995 train_loss=5.3214]
+Wed, 25 Feb 2026 21:36:17 recommender.py[line:545] INFO Train time: 1.16415s. Valid time: 1.19529s
+Wed, 25 Feb 2026 21:36:17 recommender.py[line:574] INFO recall@10 improved. Best value: 0.1968
+Wed, 25 Feb 2026 21:36:18 recommender.py[line:258] INFO Training: Epoch= 31 [recall@10=0.1937 ndcg@10=0.1062 train_loss=5.3103]
+Wed, 25 Feb 2026 21:36:18 recommender.py[line:545] INFO Train time: 1.22475s. Valid time: 1.25317s
+Wed, 25 Feb 2026 21:36:20 recommender.py[line:258] INFO Training: Epoch= 32 [recall@10=0.1810 ndcg@10=0.0927 train_loss=5.2953]
+Wed, 25 Feb 2026 21:36:20 recommender.py[line:545] INFO Train time: 1.43935s. Valid time: 1.47589s
+Wed, 25 Feb 2026 21:36:21 recommender.py[line:258] INFO Training: Epoch= 33 [recall@10=0.1556 ndcg@10=0.0881 train_loss=5.2962]
+Wed, 25 Feb 2026 21:36:21 recommender.py[line:545] INFO Train time: 1.27225s. Valid time: 1.29799s
+Wed, 25 Feb 2026 21:36:23 recommender.py[line:258] INFO Training: Epoch= 34 [recall@10=0.1683 ndcg@10=0.0918 train_loss=5.2804]
+Wed, 25 Feb 2026 21:36:23 recommender.py[line:545] INFO Train time: 1.33808s. Valid time: 1.37055s
+Wed, 25 Feb 2026 21:36:24 recommender.py[line:258] INFO Training: Epoch= 35 [recall@10=0.1746 ndcg@10=0.0929 train_loss=5.2710]
+Wed, 25 Feb 2026 21:36:24 recommender.py[line:545] INFO Train time: 1.23013s. Valid time: 1.25280s
+Wed, 25 Feb 2026 21:36:25 recommender.py[line:258] INFO Training: Epoch= 36 [recall@10=0.1746 ndcg@10=0.0898 train_loss=5.2681]
+Wed, 25 Feb 2026 21:36:25 recommender.py[line:545] INFO Train time: 1.30040s. Valid time: 1.32532s
+Wed, 25 Feb 2026 21:36:26 recommender.py[line:258] INFO Training: Epoch= 37 [recall@10=0.1683 ndcg@10=0.0916 train_loss=5.2651]
+Wed, 25 Feb 2026 21:36:26 recommender.py[line:545] INFO Train time: 1.23097s. Valid time: 1.25280s
+Wed, 25 Feb 2026 21:36:28 recommender.py[line:258] INFO Training: Epoch= 38 [recall@10=0.1651 ndcg@10=0.0850 train_loss=5.2512]
+Wed, 25 Feb 2026 21:36:28 recommender.py[line:545] INFO Train time: 1.22754s. Valid time: 1.25442s
+Wed, 25 Feb 2026 21:36:29 recommender.py[line:258] INFO Training: Epoch= 39 [recall@10=0.1905 ndcg@10=0.0939 train_loss=5.2432]
+Wed, 25 Feb 2026 21:36:29 recommender.py[line:545] INFO Train time: 1.16871s. Valid time: 1.19104s
+Wed, 25 Feb 2026 21:36:30 recommender.py[line:258] INFO Training: Epoch= 40 [recall@10=0.1587 ndcg@10=0.0854 train_loss=5.2408]
+Wed, 25 Feb 2026 21:36:30 recommender.py[line:545] INFO Train time: 1.07536s. Valid time: 1.10096s
+Wed, 25 Feb 2026 21:36:31 recommender.py[line:258] INFO Training: Epoch= 41 [recall@10=0.1683 ndcg@10=0.0849 train_loss=5.2292]
+Wed, 25 Feb 2026 21:36:31 recommender.py[line:545] INFO Train time: 1.13988s. Valid time: 1.16201s
+Wed, 25 Feb 2026 21:36:32 recommender.py[line:258] INFO Training: Epoch= 42 [recall@10=0.1683 ndcg@10=0.0876 train_loss=5.2285]
+Wed, 25 Feb 2026 21:36:32 recommender.py[line:545] INFO Train time: 1.10191s. Valid time: 1.12192s
+Wed, 25 Feb 2026 21:36:33 recommender.py[line:258] INFO Training: Epoch= 43 [recall@10=0.1714 ndcg@10=0.0942 train_loss=5.2179]
+Wed, 25 Feb 2026 21:36:33 recommender.py[line:545] INFO Train time: 1.09266s. Valid time: 1.11034s
+Wed, 25 Feb 2026 21:36:35 recommender.py[line:258] INFO Training: Epoch= 44 [recall@10=0.1778 ndcg@10=0.0883 train_loss=5.2116]
+Wed, 25 Feb 2026 21:36:35 recommender.py[line:545] INFO Train time: 1.08765s. Valid time: 1.10879s
+Wed, 25 Feb 2026 21:36:36 recommender.py[line:258] INFO Training: Epoch= 45 [recall@10=0.1651 ndcg@10=0.0896 train_loss=5.2101]
+Wed, 25 Feb 2026 21:36:36 recommender.py[line:545] INFO Train time: 1.17225s. Valid time: 1.19610s
+Wed, 25 Feb 2026 21:36:37 recommender.py[line:258] INFO Training: Epoch= 46 [recall@10=0.1714 ndcg@10=0.0894 train_loss=5.1993]
+Wed, 25 Feb 2026 21:36:37 recommender.py[line:545] INFO Train time: 1.20659s. Valid time: 1.22759s
+Wed, 25 Feb 2026 21:36:38 recommender.py[line:258] INFO Training: Epoch= 47 [recall@10=0.1778 ndcg@10=0.0899 train_loss=5.1946]
+Wed, 25 Feb 2026 21:36:38 recommender.py[line:545] INFO Train time: 1.11252s. Valid time: 1.14252s
+Wed, 25 Feb 2026 21:36:40 recommender.py[line:258] INFO Training: Epoch= 48 [recall@10=0.1683 ndcg@10=0.0887 train_loss=5.1916]
+Wed, 25 Feb 2026 21:36:40 recommender.py[line:545] INFO Train time: 1.41537s. Valid time: 1.43982s
+Wed, 25 Feb 2026 21:36:41 recommender.py[line:258] INFO Training: Epoch= 49 [recall@10=0.1810 ndcg@10=0.0915 train_loss=5.1868]
+Wed, 25 Feb 2026 21:36:41 recommender.py[line:545] INFO Train time: 1.11898s. Valid time: 1.14415s
+Wed, 25 Feb 2026 21:36:42 recommender.py[line:258] INFO Training: Epoch= 50 [recall@10=0.1873 ndcg@10=0.0966 train_loss=5.1662]
+Wed, 25 Feb 2026 21:36:42 recommender.py[line:545] INFO Train time: 1.15851s. Valid time: 1.18141s
+Wed, 25 Feb 2026 21:36:42 recommender.py[line:585] INFO Early stopped. recall@10 didn't improve for 20 epochs.
+Wed, 25 Feb 2026 21:36:42 recommender.py[line:588] INFO The best score of recall@10 is 0.1968 at 30
+Wed, 25 Feb 2026 21:36:42 recommender.py[line:756] INFO Best model checkpoiny saved in ./metadata/model_checkpoint/shadow_model/ml-100k/BERT4Rec/split/train/nonmember_model_3.
+Wed, 25 Feb 2026 21:36:42 shadow.py[line:57] INFO Shadow model recommendation performance:
+Wed, 25 Feb 2026 21:36:42 recommender.py[line:200] INFO Testing:  [recall@10=0.2190 precision@10=0.0219 map@10=0.0800 ndcg@10=0.1122 mrr@10=0.0800 hit@10=0.2190]
+Wed, 25 Feb 2026 21:36:47 shadow.py[line:300] INFO End of the code.

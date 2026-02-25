@@ -1,0 +1,12 @@
+# # Dataset directories
+# datasets/
+
+# # RecStudio output directories
+# # Audit logs and results
+# RecStudio-main/audit_log
+# RecStudio-main/audit_results
+
+# Runtime files
+RecStudio-main/log
+RecStudio-main/saved
+# RecStudio-main/metadata
